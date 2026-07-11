@@ -40,6 +40,19 @@ pip install paramiko pyinstaller
 pyinstaller --onefile --windowed --name wdtt-install-gui install_gui.py
 ```
 
+## No local install: Secure Shell + one-liner
+
+Works on any OS with Chrome/Chromium, nothing to download beyond the extension:
+
+1. Install [Secure Shell](https://chromewebstore.google.com/detail/secure-shell/iodihamcpbpeioajjeobimgagajmlibd) — Google's own SSH client extension (OpenSSH compiled to WebAssembly, connects straight to your VPS's sshd, no relay involved).
+2. Connect: `chrome-extension://iodihamcpbpeioajjeobimgagajmlibd/html/nassh.html#root@<your-vps-ip>` (or just open the extension and enter it yourself). Your SSH password is typed into the terminal, not into any webpage.
+3. Once connected, run:
+   ```bash
+   curl -fsSL https://raw.githubusercontent.com/Samonyz/wdtt-vpn-installer/main/vps-install.sh | bash
+   ```
+
+This runs the same install logic as `install.sh`, just locally on the VPS instead of over SSH from your machine — no client-side tooling needed at all.
+
 ## Android app
 
 1. Install the APK from [releases](https://github.com/amurcanov/proxy-turn-vk-android/releases/latest) — `WDTT-arm64-v8a.apk` for most phones.
