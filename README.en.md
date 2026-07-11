@@ -16,6 +16,16 @@ Phone (WDTT app, VpnService)
   → internet
 ```
 
+## Contents
+
+- [Quick start](#quick-start)
+- [No local install: Secure Shell + one-liner](#no-local-install-secure-shell--one-liner)
+- [Android app](#android-app)
+- [Server layout](#server-layout)
+- [Host key trust](#host-key-trust)
+- [Licensing](#licensing)
+- [Security](#security)
+
 ## Quick start
 
 | Platform | Run |
