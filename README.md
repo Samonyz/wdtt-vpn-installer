@@ -21,6 +21,7 @@
 - [Быстрый старт](#быстрый-старт)
 - [Без установки чего-либо: Secure Shell + one-liner](#без-установки-чего-либо-secure-shell--one-liner)
 - [Android-приложение](#android-приложение)
+- [iOS-приложение](#ios-приложение)
 - [Что где на сервере](#что-где-на-сервере)
 - [Доверие к SSH-хосту](#доверие-к-ssh-хосту)
 - [Лицензии](#лицензии)
@@ -71,6 +72,18 @@ pyinstaller --onefile --windowed --name wdtt-install-gui install_gui.py
 4. Connect. Капча VK, если появится, решается во встроенном WebView.
 
 Исключи WDTT из оптимизации батареи Android — иначе сервис убьётся в простое.
+
+## iOS-приложение
+
+Родного порта WDTT нет, но [anton48/vk-turn-proxy-ios](https://github.com/anton48/vk-turn-proxy-ios) активно поддерживается и говорит на том же протоколе, что и `wdtt-server` (режим **SRTP-WRAP-A**) — отдельный сервер настраивать не надо.
+
+1. Установи через [TestFlight](https://testflight.apple.com/join/ANm6cmDv), либо сам подпиши IPA из [Releases](https://github.com/anton48/vk-turn-proxy-ios/releases) (при самоподписи режутся статистика/сохранение профилей/логи).
+2. Добавь сервер: режим **SRTP-WRAP-A**, Proxy server = `<ip_vps>:56000`.
+3. VK Call Link — тот же формат, что и в Android (`vk.ru/call/join/<hash>`).
+4. Включи **VK Account Auth** для одноразового входа через WebView вместо анонимного режима — так капча VK не всплывает.
+5. Заполни секцию WireGuard (private/public key, tunnel address, DNS) как обычно.
+
+Apple выпилила приложения VK из App Store в июне 2026 — гарантий, что это останется в TestFlight навсегда, нет.
 
 ## Что где на сервере
 

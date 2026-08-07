@@ -21,6 +21,7 @@ Phone (WDTT app, VpnService)
 - [Quick start](#quick-start)
 - [No local install: Secure Shell + one-liner](#no-local-install-secure-shell--one-liner)
 - [Android app](#android-app)
+- [iOS app](#ios-app)
 - [Server layout](#server-layout)
 - [Host key trust](#host-key-trust)
 - [Licensing](#licensing)
@@ -71,6 +72,18 @@ This runs the same install logic as `install.sh`, just locally on the VPS instea
 4. Connect. Captcha, if VK asks for one, is solved in an in-app WebView.
 
 Exclude WDTT from Android's battery optimization — otherwise the service gets killed when idle.
+
+## iOS app
+
+No native WDTT port, but [anton48/vk-turn-proxy-ios](https://github.com/anton48/vk-turn-proxy-ios) is actively maintained and speaks the same protocol as `wdtt-server` (mode **SRTP-WRAP-A**) — no extra server setup needed.
+
+1. Install via [TestFlight](https://testflight.apple.com/join/ANm6cmDv), or self-sign the IPA from [Releases](https://github.com/anton48/vk-turn-proxy-ios/releases) (self-signing disables stats/profile-saving/logging).
+2. Add a server: mode **SRTP-WRAP-A**, Proxy server = `<vps_ip>:56000`.
+3. VK Call Link — same format as Android (`vk.ru/call/join/<hash>`).
+4. Enable **VK Account Auth** for a one-time WebView login instead of anonymous mode — avoids VK's captcha.
+5. Fill in the WireGuard section (private/public key, tunnel address, DNS) as usual.
+
+Apple pulled VK's own apps from the App Store in June 2026 — no guarantee this stays on TestFlight indefinitely.
 
 ## Server layout
 
